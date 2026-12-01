@@ -1,8 +1,8 @@
 # Welcome to your Expo app 👋
-
+<img src="https://socialify.git.ci/Siyanda-Mabaso/Native-Shopping-List/image?language=1&name=1&owner=1&pattern=I+Like+Food&stargazers=1&theme=Dark" alt="Native-Shopping-List" width="640" height="320" />
 This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
 
-## Get started
+## Get s
 
 1. Install dependencies
 
