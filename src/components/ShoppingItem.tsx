@@ -18,16 +18,28 @@ import type { ShoppingItem as ShoppingItemType } from "../types/ShoppingItem";
 
 interface Props {
   item: ShoppingItemType;
+  onEdit: (item: ShoppingItemType) => void;
 }
 
-export default function ShoppingItem({ item }: Props) {
+export default function ShoppingItem({
+  item,
+  onEdit,
+}: Props) {
   const dispatch = useDispatch<AppDispatch>();
+
+  const handleDelete = () => {
+    dispatch(deleteItem(item.id));
+  };
+
+  const handleToggle = () => {
+    dispatch(togglePurchased(item.id));
+  };
 
   return (
     <View style={styles.container}>
       <TouchableOpacity
         style={styles.itemInfo}
-        onPress={() => dispatch(togglePurchased(item.id))}
+        onPress={handleToggle}
       >
         <Text style={styles.checkbox}>
           {item.purchased ? "☑" : "☐"}
@@ -49,12 +61,21 @@ export default function ShoppingItem({ item }: Props) {
         </View>
       </TouchableOpacity>
 
-      <TouchableOpacity
-        style={styles.deleteButton}
-        onPress={() => dispatch(deleteItem(item.id))}
-      >
-        <Text style={styles.actionText}>Delete</Text>
-      </TouchableOpacity>
+      <View style={styles.actions}>
+        <TouchableOpacity
+          style={styles.editButton}
+          onPress={() => onEdit(item)}
+        >
+          <Text style={styles.actionText}>Edit</Text>
+        </TouchableOpacity>
+
+        <TouchableOpacity
+          style={styles.deleteButton}
+          onPress={handleDelete}
+        >
+          <Text style={styles.actionText}>Delete</Text>
+        </TouchableOpacity>
+      </View>
     </View>
   );
 }
@@ -95,6 +116,15 @@ const styles = StyleSheet.create({
     color: "#777777",
     marginTop: 4,
   },
+  actions: {
+    flexDirection: "row",
+    gap: 8,
+  },
+  editButton: {
+    backgroundColor: "#1976D2",
+    padding: 8,
+    borderRadius: 5,
+  },
   deleteButton: {
     backgroundColor: "#D32F2F",
     padding: 8,
@@ -105,4 +135,4 @@ const styles = StyleSheet.create({
     fontWeight: "bold",
     fontSize: 12,
   },
-});
+});4475453
