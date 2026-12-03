@@ -39,7 +39,7 @@ const shoppingSlice = createSlice({
 
     // Mark an item as purchased or not purchased
     togglePurchased: (state, action: PayloadAction<string>) => {
-      const item = state.items.find(
+        const item = state.items.find(
         (item) => item.id === action.payload
       );
 
@@ -55,7 +55,7 @@ const shoppingSlice = createSlice({
   },
 });
 
-export const {
+export const { 
   addItem,
   editItem,
   deleteItem,
@@ -64,3 +64,4 @@ export const {
 } = shoppingSlice.actions;
 
 export default shoppingSlice.reducer;
+  
